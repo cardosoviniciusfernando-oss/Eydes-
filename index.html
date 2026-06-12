@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Eydes IA</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0d1117;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.app{
+    width:420px;
+    height:600px;
+    background:#161b22;
+    border-radius:20px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 0 25px black;
+}
+
+.header{
+    padding:15px;
+    background:#0d1117;
+    text-align:center;
+    font-weight:bold;
+    border-bottom:1px solid #222;
+}
+
+.chat{
+    flex:1;
+    padding:15px;
+    overflow:auto;
+}
+
+.msg{
+    padding:10px;
+    margin:8px 0;
+    border-radius:10px;
+    max-width:80%;
+    font-size:14px;
+}
+
+.user{
+    background:#2f81f7;
+    align-self:flex-end;
+    margin-left:auto;
+}
+
+.bot{
+    background:#21262d;
+    align-self:flex-start;
+}
+
+.inputArea{
+    display:flex;
+    padding:10px;
+    border-top:1px solid #222;
+    background:#0d1117;
+}
+
+input{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    background:#161b22;
+    color:white;
+}
+
+button{
+    margin-left:10px;
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    background:#2f81f7;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="header">🤖 Eydes IA (modo avançado)</div>
+
+    <div class="chat" id="chat"></div>
+
+    <div class="inputArea">
+        <input id="input" placeholder="Pergunte algo...">
+        <button onclick="enviar()">➤</button>
+    </div>
+
+</div>
+
+<script>
+
+// ================= IA AVANÇADA (SIMULADA) =================
+function iaAvancada(pergunta){
+
+    return `
+[IA AVANÇADA]
+Analisei profundamente: "${pergunta}"
+
+- Interpretação do contexto: positiva
+- Complexidade: média
+- Solução aplicada: lógica + explicação simples
+
+Resposta gerada: isso depende do cenário, mas pode ser entendido como algo que varia conforme o contexto do usuário.
+`;
+}
+
+// ================= EYDES (INTERMEDIÁRIA) =================
+function eydes(pergunta){
+
+    let respostaIA = iaAvancada(pergunta);
+
+    return `
+🧠 EYDES PROCESSANDO...
+
+Enviando para IA avançada...
+
+${respostaIA}
+
+✨ EYDES FINAL:
+Simplificando tudo → A resposta para "${pergunta}" foi processada pela IA avançada e explicada de forma clara e direta.
+`;
+}
+
+// ================= CHAT =================
+function addMsg(texto, tipo){
+    let div = document.createElement("div");
+    div.classList.add("msg", tipo);
+    div.innerText = texto;
+
+    document.getElementById("chat").appendChild(div);
+    document.getElementById("chat").scrollTop =
+        document.getElementById("chat").scrollHeight;
+}
+
+// ================= ENVIAR =================
+function enviar(){
+
+    let input = document.getElementById("input");
+    let texto = input.value;
+
+    if(!texto) return;
+
+    addMsg(texto, "user");
+
+    let resposta = eydes(texto);
+
+    setTimeout(() => {
+        addMsg(resposta, "bot");
+    }, 500);
+
+    input.value = "";
+}
+
+</script>
+
+</body>
+</html>
